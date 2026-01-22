@@ -1,9 +1,8 @@
 # TESTE FUNCIONAL 15-09-2024
+# TESTE FUNCIONAL 21-09-2024
 
 import os.path
 import random
-import pandas as pd
-import urllib
 from urllib.parse import quote
 import time
 from datetime import datetime, date
@@ -14,9 +13,8 @@ from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import NoSuchElementException, TimeoutException
+from selenium.common.exceptions import TimeoutException
 
-from selenium.webdriver.common.keys import Keys
 
 
 from google.auth.transport.requests import Request
@@ -84,7 +82,7 @@ def enviar_mensagens():
         telefone = coluna[1]
         data = coluna[2]
 
-# CONFIGURAÇÃO DE DATA - NO CODIGO ATUAL A FUNÇÃO DE ENVIO DE MENSAGEM SÓ ACONTECE SE A DATA APRENSATADA NA BASE DE DADOS FOR IGUAL A DATA APRESENTADA NA SAIDA DOS DADOS.
+        # CONFIGURAÇÃO DE DATA - NO CODIGO ATUAL A FUNÇÃO DE ENVIO DE MENSAGEM SÓ ACONTECE SE A DATA APRENSATADA NA BASE DE DADOS FOR IGUAL A DATA APRESENTADA NA SAIDA DOS DADOS.
         try:
             data = datetime.strptime(data, "%Y-%m-%d").date()
             print(f"DATA ATUAL: {date.today()}")
@@ -94,7 +92,7 @@ def enviar_mensagens():
             continue
 
 
-# CONFIGURAÇÃO DE ENVIO DE MENSAGEM
+        # CONFIGURAÇÃO DE ENVIO DE MENSAGEM
         if date.today() == data:
             mensagem = f"Olá *{nome}*,\n\nAgradecemos por escolher nossos serviços! Para garantir que estamos atendendo às suas expectativas, convidamos você a participar de nossa pesquisa de satisfação. Sua opinião é fundamental para avaliarmos a qualidade dos nossos produtos/serviços e possibilitar melhorias.\n\nLink da Pesquisa:\n\n\nAtenciosamente,\n*Equipe 299 Imports*"
 
